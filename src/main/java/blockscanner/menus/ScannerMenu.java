@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 public class ScannerMenu extends AbstractContainerMenu implements ContainerListener {
     private final Container container;
     private final ScannerScreenData data;
-    private ServerPlayer player;
+    private final ServerPlayer player;
 
     public ScannerMenu(int containerId, Inventory playerInventory, ScannerScreenData data) {
         this(containerId, playerInventory, new SimpleContainer(1), data);
@@ -27,10 +27,11 @@ public class ScannerMenu extends AbstractContainerMenu implements ContainerListe
         super(BlockScannerMenuTypes.SCANNER, containerId);
         container = scannerInventory;
         this.data = data;
+	this.player = playerInventory.player instanceof ServerPlayer serverPlayer
+		? serverPlayer : null;
 
         addSlot(new OreSlot(container, 0, 80, 46));
         addStandardInventorySlots(playerInventory, 8, 84);
-        addSlotListener(this);
 
         var scanningBlockId = data.stack().get(ScannerItem.BLOCK);
         if (scanningBlockId != null) {
@@ -39,6 +40,8 @@ public class ScannerMenu extends AbstractContainerMenu implements ContainerListe
                 getSlot(0).set(new ItemStack(scanningBlock.get().value().asItem()));
             }
         }
+
+	addSlotListener(this);
     }
 
     public boolean isScannerActive() {
@@ -73,9 +76,6 @@ public class ScannerMenu extends AbstractContainerMenu implements ContainerListe
 
     @Override
     public boolean stillValid(Player player) {
-        if (player instanceof ServerPlayer serverPlayer) {
-            this.player = serverPlayer;
-        }
         return true;
     }
 
@@ -91,7 +91,9 @@ public class ScannerMenu extends AbstractContainerMenu implements ContainerListe
                     data.stack().set(ScannerItem.BLOCK, blockId);
                 }
             }
-            BlockScanTracker.TRACKER.resetPlayerHighlight(player);
+            if (player != null) {
+		BlockScanTracker.TRACKER.resetPlayerHighlight(player);
+	    }
         }
     }
 
