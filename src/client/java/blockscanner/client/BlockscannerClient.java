@@ -17,7 +17,11 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import blockscanner.menus.ScannerMenu;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class BlockscannerClient implements ClientModInitializer {
 	private final BlockPositionRenderer positionRenderer = new BlockPositionRenderer();
@@ -29,7 +33,7 @@ public class BlockscannerClient implements ClientModInitializer {
 		initializeHighlightBlocks();
 		initializeKeyMapping();
 
-		MenuScreens.register(BlockScannerMenuTypes.SCANNER, ScannerScreen::new);
+		Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(BlockScannerMenuTypes.SCANNER), (MenuScreens.ScreenConstructor<ScannerMenu, ScannerScreen>) ScannerScreen::new);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, BlockScanner.id("hud"), new ScannerHudElement());
 	}
 

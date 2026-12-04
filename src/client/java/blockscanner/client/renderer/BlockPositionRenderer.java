@@ -18,7 +18,7 @@ public class BlockPositionRenderer {
     private List<BlockPos> positions = List.of();
 
     public BlockPositionRenderer() {
-        LevelRenderEvents.END_MAIN.register(DEFAULT_PHASE,context -> {
+        LevelRenderEvents.COLLECT_SUBMITS.register(DEFAULT_PHASE,context -> {
             if (positions.isEmpty()) return;
 
             var poseStack = context.poseStack();

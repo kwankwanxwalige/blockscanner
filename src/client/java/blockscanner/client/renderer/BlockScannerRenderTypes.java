@@ -7,7 +7,7 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -49,7 +49,7 @@ public class BlockScannerRenderTypes {
                     .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
                     .build();
 
-            var setup = RenderSetup.builder(pipeline).createRenderSetup();
+            var setup = RenderSetup.nonOitBuilder(pipeline).createRenderSetup();
             return RenderType.create(identifier.toString(), setup);
         } catch (Exception e) {
             throw new RuntimeException("Failed to create lines-always-pass-depth render type", e);

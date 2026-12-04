@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -187,7 +188,7 @@ public class ScannerItem extends Item {
         BLOCK = Registry.register(
                 BuiltInRegistries.DATA_COMPONENT_TYPE,
                 BlockScanner.id("block"),
-                DataComponentType.<Identifier>builder().persistent(Identifier.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(Identifier.CODEC)).build()
+                DataComponentType.<Identifier>builder().persistent(Identifier.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(Identifier.CODEC, NbtAccounter::defaultQuota)).build()
         );
     }
 }
